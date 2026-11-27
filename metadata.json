@@ -1,0 +1,8 @@
+{
+  "name": "Sistem Monitoring Santri TAUD SAQU ANNAHL",
+  "description": "Aplikasi web responsif untuk memantau perkembangan hafalan Al-Qur'an, Iqra, tarbiyyah, aktivitas sensorik dan motorik, absensi, serta administrasi SPP santri TAUD SAQU ANNAHL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

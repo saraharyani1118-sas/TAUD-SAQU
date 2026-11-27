@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Nunito", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-sage: #B8CDBB;
+  --color-sage-deep: #537A5C;
+  --color-mint: #DCECE2;
+  --color-cream: #FFF8EC;
+  --color-soft-yellow: #F8E9B0;
+  --color-peach: #F6D6C8;
+  --color-soft-pink: #F3DDE5;
+  --color-lavender: #E7E1F2;
+  --color-soft-blue: #DCEAF4;
+  --color-ink: #46534A;
+  --color-canvas: #FAFAF6;
+}
+
+@layer base {
+  html, body {
+    background-color: #FAFAF6;
+    color: #46534A;
+    font-family: "Plus Jakarta Sans", "Nunito", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Nunito", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pastel-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E7ECE5;
+  border-radius: 18px;
+  box-shadow: 0 2px 10px rgba(70, 83, 74, 0.035);
+}
+
+@media print {
+  body {
+    background-color: #FFFFFF !important;
+    color: #1F2937 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-area {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
