@@ -18,7 +18,7 @@ import {
 } from 'firebase/firestore';
 import { auth, db, googleProvider } from '../firebase/config';
 import { handleFirestoreError, OperationType } from '../firebase/errorHandler';
-import { AppUser, BOOTSTRAPPED_ADMIN_EMAIL, UserRole } from '../types';
+import { AppUser, MULTI_ROLE_ADMIN_EMAILS, UserRole } from '../types';
 
 export type LoginPortal = 'admin' | 'teacher' | 'parent';
 
@@ -84,7 +84,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const resolveUserProfile = useCallback(async (user: FirebaseUser) => {
     const email = (user.email || '').toLowerCase();
     const isBootstrappedAdmin =
-      email === BOOTSTRAPPED_ADMIN_EMAIL.toLowerCase() && user.emailVerified;
+      user.emailVerified &&
+      MULTI_ROLE_ADMIN_EMAILS.some((allowed) => allowed.toLowerCase() === email);
 
     let resolvedRole: UserRole = isBootstrappedAdmin ? 'admin' : 'guest';
     let linkedProfileId = '';
@@ -134,6 +135,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const existingData = userSnap.data() as AppUser;
         if (existingData.role && existingData.role !== 'guest' && resolvedRole === 'guest') {
           resolvedRole = existingData.role;
+        }
+        if (isBootstrappedAdmin && existingData.role !== 'admin') {
+          await updateDoc(userRef, {
+            role: 'admin',
+            updatedAt: serverTimestamp(),
+          }).catch(() => undefined);
         }
         setAppUser({ ...existingData, role: resolvedRole });
       } else {
@@ -231,6 +238,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
         if (code === 'auth/network-request-failed') {
           setAuthError('Koneksi internet terputus. Periksa jaringan Anda lalu coba kembali.');
+          return;
+        }
+        if (code === 'auth/unauthorized-domain') {
+          const host = typeof window !== 'undefined' ? window.location.hostname : 'domain ini';
+          setAuthError(
+            `Domain (${host}) belum diizinkan di Firebase Authentication. Tambahkan domain ini di Firebase Console → Authentication → Settings → Authorized domains.`
+          );
           return;
         }
 

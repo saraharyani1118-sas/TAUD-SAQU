@@ -413,3 +413,8 @@ export const PAYMENT_STATUSES: PaymentStatus[] = [
 ];
 
 export const BOOTSTRAPPED_ADMIN_EMAIL = 'saraharyani1118@gmail.com';
+
+export const MULTI_ROLE_ADMIN_EMAILS: readonly string[] = [
+  BOOTSTRAPPED_ADMIN_EMAIL,
+  'viviarianinovi25@gmail.com',
+];
