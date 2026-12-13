@@ -31,7 +31,8 @@ service cloud.firestore {
     function isTokenAdmin() {
       return isEmailVerified() && request.auth.token.email in [
         'saraharyani1118@gmail.com',
-        'viviarianinovi25@gmail.com'
+        'viviarianinovi25@gmail.com',
+        'anastasyaap97@gmail.com'
       ];
     }
 
